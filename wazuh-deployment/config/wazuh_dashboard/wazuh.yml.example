@@ -1,0 +1,8 @@
+hosts:
+  - 1513629884013:
+      url: "https://wazuh.manager"
+      port: 55000
+      username: "REPLACE_WITH_API_USERNAME"
+      password: "REPLACE_WITH_API_PASSWORD"
+      run_as: true
+enrollment.dns: "REPLACE_WITH_WAZUH_HOST"
