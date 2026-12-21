@@ -1,0 +1,31 @@
+<Sysmon schemaversion="4.82">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <EventFiltering>
+    <RuleGroup name="All DNS queries" groupRelation="or">
+      <DnsQuery onmatch="exclude" />
+    </RuleGroup>
+    <RuleGroup name="Process activity" groupRelation="or">
+      <ProcessCreate onmatch="exclude" />
+    </RuleGroup>
+
+    <RuleGroup name="Selected network activity" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">\chrome.exe</Image>
+        <Image condition="end with">\msedge.exe</Image>
+        <Image condition="end with">\firefox.exe</Image>
+        <Image condition="end with">\powershell.exe</Image>
+        <Image condition="end with">\pwsh.exe</Image>
+        <Image condition="end with">\curl.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <RuleGroup name="Desktop file creation" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="begin with">C:\Users\YOUR_USERNAME\Desktop\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+
+    <FileDelete onmatch="include" />
+  </EventFiltering>
+</Sysmon>
