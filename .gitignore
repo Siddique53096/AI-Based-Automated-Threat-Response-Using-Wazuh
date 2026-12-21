@@ -1,0 +1,60 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+**/wazuh_indexer_ssl_certs/
+**/secrets/
+
+# Python dependencies
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node.js dependencies
+node_modules/
+dist/
+.vite/
+
+# Databases and cache
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.wal
+*.shm
+
+# Logs and security event data
+*.log
+logs/
+archives/
+alerts/
+
+# Backups and archives
+*.backup
+*.bak
+*.save
+*.save.*
+*.before-*
+*.tar
+*.tar.gz
+*.zip
+backups/
+
+# Docker runtime data
+volumes/
+docker-data/
+
+# Temporary files
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
