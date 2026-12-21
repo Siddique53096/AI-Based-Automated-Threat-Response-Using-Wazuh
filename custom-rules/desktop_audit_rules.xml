@@ -1,0 +1,8 @@
+<group name="windows,desktop_audit,">
+  <rule id="100520" level="5">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4663$</field>
+    <field name="win.eventdata.objectName" type="pcre2">(?i)^C:\\+Users\\+YOUR_USERNAME\\+Desktop(?:\\+|$)</field>
+    <description>Desktop audit: access $(win.eventdata.accessMask) on $(win.eventdata.objectName) by $(win.eventdata.subjectUserName)</description>
+  </rule>
+</group>

@@ -1,0 +1,9 @@
+<group name="windows,sysmon,lab_visibility,">
+  <rule id="100531" level="3">
+    <if_sid>61605</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\chrome\.exe$</field>
+    <field name="win.eventdata.destinationPort">^443$</field>
+    <field name="win.eventdata.destinationIp" type="pcre2" negate="yes">^(?:127\.[0-9]+\.[0-9]+\.[0-9]+|::1|0:0:0:0:0:0:0:1)$</field>
+    <description>Lab monitoring: Chrome connected to $(win.eventdata.destinationIp):$(win.eventdata.destinationPort) using $(win.eventdata.protocol)</description>
+  </rule>
+</group>

@@ -1,0 +1,7 @@
+<group name="windows,authentication_failed,custom_bruteforce,">
+  <rule id="100540" level="10" frequency="5" timeframe="300">
+    <if_matched_sid>60122</if_matched_sid>
+    <description>Multiple Windows failed login attempts detected within 5 minutes - Possible brute-force attack</description>
+    <group>authentication_failed,brute_force,</group>
+  </rule>
+</group>

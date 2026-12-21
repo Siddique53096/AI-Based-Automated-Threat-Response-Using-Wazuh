@@ -1,0 +1,7 @@
+<group name="windows,sysmon,lab_visibility,">
+  <rule id="100532" level="3">
+    <if_sid>61650</if_sid>
+    <field name="win.eventdata.queryName" type="pcre2">(?i)^(?:[a-z0-9-]+\.)*iana\.org\.?$</field>
+    <description>Lab monitoring: DNS lookup for $(win.eventdata.queryName) by $(win.eventdata.image)</description>
+  </rule>
+</group>
