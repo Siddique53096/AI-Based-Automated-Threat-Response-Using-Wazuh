@@ -1,0 +1,7 @@
+<integration>
+  <name>custom-otx</name>
+  <api_key>YOUR_OTX_API_KEY</api_key>
+  <rule_id>100510,100531,92066,92032,92021,92031,92052</rule_id>
+  <alert_format>json</alert_format>
+  <timeout>120</timeout>
+</integration>

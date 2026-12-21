@@ -1,0 +1,35 @@
+<group name="otx,">
+  <rule id="100500" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="integration">^otx$</field>
+    <description>OTX enrichment result</description>
+  </rule>
+
+  <rule id="100501" level="3">
+    <if_sid>100500</if_sid>
+    <field name="otx.assessment">^no_pulse_match$</field>
+    <description>OTX: no pulse match for $(otx.type) $(otx.indicator); not a safety verdict</description>
+  </rule>
+
+  <rule id="100502" level="8">
+    <if_sid>100500</if_sid>
+    <field name="otx.assessment">^pulse_match$</field>
+    <description>OTX pulse match: $(otx.type) $(otx.indicator); analyst review required</description>
+  </rule>
+
+  <rule id="100503" level="5">
+    <if_sid>100500</if_sid>
+    <field name="otx.assessment">^review_required$</field>
+    <description>OTX pulse match with validation context: $(otx.indicator); review before action</description>
+  </rule>
+</group>
+
+<group name="cti_test,">
+  <rule id="100510" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">^cti_pipeline_test$</field>
+    <field name="ioc_type" type="pcre2">^(IPv4|IPv6|Domain|URL|MD5|SHA1|SHA256)$</field>
+    <field name="ioc_value" type="pcre2">.+</field>
+    <description>Synthetic CTI pipeline test: $(ioc_type) $(ioc_value)</description>
+  </rule>
+</group>
